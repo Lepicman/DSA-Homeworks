@@ -4,7 +4,7 @@
 
 import java.util.*;
 
-public class HW2_Calculator {
+public class HW_Calculator {
     // Is it operator or operand.
     public static String what(String s) {
         if (s.equals("+") || s.equals("-") || s.equals("*") || s.equals("/")
