@@ -35,8 +35,6 @@ class NDArray {
 
             We define coef[i] as the phrase in parentheses:
                 coef[i] = (D_i+1 * D_i+2 * ... * D_n-1) && coef[n-1] = 1
-
-
         */
 
         this.coef = new int[n];
