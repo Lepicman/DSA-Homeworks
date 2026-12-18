@@ -58,7 +58,7 @@ class PriorityQueue {
     }
 }
 
-public class Q2S4 {
+public class S4Q2 {
     public static void main(String[] args) {
         PriorityQueue pq = new PriorityQueue(5);
         pq.enQueue(4);
