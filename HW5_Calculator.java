@@ -4,7 +4,7 @@
 
 import java.util.*;
 
-public class HW_Calculator {
+public class HW5_Calculator {
     // Is it operator or operand.
     public static String what(String s) {
         if (s.equals("+") || s.equals("-") || s.equals("*") || s.equals("/")
@@ -47,23 +47,36 @@ public class HW_Calculator {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        System.out.print("Sybolic or Numerical? (S/N): ");
+        System.out.print("Symbolic or Numerical? (S/N): ");
         String type = input.nextLine();
-        System.out.println("Enter experssion: ");
+        System.out.println("Rules: \n" +
+                "1. Split with spaces (1 space each). like: 'x - y * z'.\n" +
+                "2. Negative numbers without space. like '-5'.\n" +
+                "3. Write '2 * ( 3 + 5 )'. Not '2 ( 3 + 5 )'.\n" +
+                "Enter the expression: ");
         String str = input.nextLine();
-        String[] s = str.split(" ");
+        String[] s = str.trim().split(" ");
+        String[] s0 = str.trim().split(" ");
+        // "- (..." ----> "0 - (..."
+        if (s0[0].equals("-") && s0[1].equals("(")) {
+            s = new String[s0.length + 1];
+            s[0] = "0";
+            for (int i = 0; i < s0.length; i++)
+                s[i + 1] = s0[i];
+        }
 
         // Part 1 - Infix to Postfix
         Stack<String> op = new Stack<>();
         Stack<String> opt = new Stack<>();
 
         for (String x: s) {
+            // x == op
             if (what(x).equals("op"))
                 op.push(x);
-
+            // x == (
             else if (x.equals("("))
                 opt.push(x);
-
+            // x == )
             else if (x.equals(")")) {
                 while (!opt.peek().equals("(")) {
                     String op2 = op.pop(), op1 = op.pop(), optS = opt.pop();
@@ -71,12 +84,14 @@ public class HW_Calculator {
                 }
                 opt.pop();
             }
-
+            // x == opt
             else {
+                // x has not precedence
                 while (!opt.isEmpty() && !hasPrecedence(x, opt.peek())) {
                     String op2 = op.pop(), op1 = op.pop(), optS = opt.pop();
                     op.push(op1 + " " + op2 + " " + optS);
                 }
+                // x has precedence
                 opt.push(x);
             }
         }
@@ -89,10 +104,50 @@ public class HW_Calculator {
         String PostFix = op.pop();
         System.out.println("The Postfix expression: \n" + PostFix);
 
-        if (type.equals("S"))
+        // Part 2 - Infix to Prefix
+        op = new Stack<>();
+        opt = new Stack<>();
+
+        for (String x: s) {
+            // x == op
+            if (what(x).equals("op"))
+                op.push(x);
+            // x == (
+            else if (x.equals("("))
+                opt.push(x);
+            // x == )
+            else if (x.equals(")")) {
+                while (!opt.peek().equals("(")) {
+                    String op2 = op.pop(), op1 = op.pop(), optS = opt.pop();
+                    op.push(optS + " " + op1 + " " + op2);
+                }
+                opt.pop();
+            }
+            // x == opt
+            else {
+                // x has not precedence
+                while (!opt.isEmpty() && !hasPrecedence(x, opt.peek())) {
+                    String op2 = op.pop(), op1 = op.pop(), optS = opt.pop();
+                    op.push(optS + " " + op1 + " " + op2);
+                }
+                // x has precedence
+                opt.push(x);
+            }
+        }
+
+        while (!opt.isEmpty()) {
+            String op2 = op.pop(), op1 = op.pop(), optS = opt.pop();
+            op.push(optS + " " + op1 + " " + op2);
+        }
+
+        String PreFix = op.pop();
+        System.out.println("The Prefix expression: \n" + PreFix);
+
+
+        if (type.equals("S") || type.equals("s"))
             return;
 
-        // Now, the if Statement passed, so the expression is Numerical and should be calculated.
+        // Part 3 - Now, the if Statement passed, so the expression is Numerical and should be calculated.
         s = PostFix.split(" ");
         Stack<Double> St = new Stack<>();
 
