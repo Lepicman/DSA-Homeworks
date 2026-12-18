@@ -96,7 +96,7 @@ class TwoQueues {
 }
 
 
-public class Q3S4 {
+public class S4Q3 {
     public static void main(String args[]) {
         TwoQueues tq = new TwoQueues();
         for (int i = 1; i <= 70; i++) // 70:0
